@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan - Putri & Putra</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+  body{background:#f0f8ff;color:#2c4a66;text-align:center}
+  .hero{
+    min-height:100vh;
+    background:linear-gradient(180deg,#dbeeff 0%,#ffffff 100%);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding:20px;
+  }
+  .hero p{letter-spacing:3px;font-size:12px;color:#6aa5d6}
+  .hero h1{font-size:48px;font-weight:700;line-height:1.1;margin:15px 0;color:#1e3a5f}
+  .hero h1 span{font-weight:300;font-style:italic;color:#7fb3e0}
+  .date{margin-top:15px;background:white;padding:12px 22px;border-radius:30px;box-shadow:0 5px 20px rgba(0,0,0,0.08);font-weight:600}
+  .btn{margin-top:25px;background:#7fb3e0;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:600}
+  .section{padding:50px 20px;max-width:600px;margin:auto}
+  .card{background:white;padding:25px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.06);margin:15px 0}
+  .countdown{display:flex;justify-content:center;gap:10px;margin-top:20px}
+  .countdown div{background:#7fb3e0;color:white;padding:15px;border-radius:15px;min-width:70px}
+  .countdown b{font-size:22px;display:block}
+  input,select,textarea{width:100%;padding:12px;border:1px solid #cde6ff;border-radius:12px;margin:8px 0;outline:none}
+  button{background:#7fb3e0;color:white;border:none;padding:14px;border-radius:30px;width:100%;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p>THE WEDDING OF</p>
+  <h1>Putri<br><span>&</span><br>Putra</h1>
+  <p>Minggu, 14 Juni 2026 • Bandung, Indonesia</p>
+  <div class="date">Save The Date 🤍</div>
+  <a class="btn" href="#detail">Lihat Undangan ↓</a>
+</div>
+
+<div class="section" id="detail">
+  <p style="letter-spacing:3px;font-size:12px">COUNTDOWN</p>
+  <h2 style="margin:10px 0">Menuju Hari Bahagia</h2>
+  <div class="countdown">
+    <div><b id="d">00</b>Hari</div>
+    <div><b id="h">00</b>Jam</div>
+    <div><b id="m">00</b>Menit</div>
+    <div><b id="s">00</b>Detik</div>
+  </div>
+
+  <div class="card">
+    <h3>💒 Akad Nikah</h3>
+    <p>Minggu, 14 Juni 2026<br>08.00 - 10.00 WIB<br>Gedung Sasono Utomo, Bandung</p>
+  </div>
+  <div class="card">
+    <h3>🥂 Resepsi</h3>
+    <p>Minggu, 14 Juni 2026<br>11.00 - 13.00 WIB<br>Gedung Sasono Utomo, Bandung</p>
+  </div>
+
+  <div class="card">
+    <h3>📍 Lokasi</h3>
+    <p>Klik untuk buka Google Maps</p>
+    <a class="btn" href="https://maps.google.com" target="_blank">Buka Maps</a>
+  </div>
+
+  <div class="card">
+    <h3>💌 RSVP - Konfirmasi Kehadiran</h3>
+    <input placeholder="Nama Kamu">
+    <select><option>Hadir</option><option>Berhalangan</option></select>
+    <textarea placeholder="Ucapan / Doa..."></textarea>
+    <button>Kirim Konfirmasi</button>
+  </div>
+
+  <p style="margin-top:30px;font-size:13px;color:#8aa8c5">Made with love 🤍<br>Putri & Putra</p>
+</div>
+
+<script>
+  const target = new Date("2026-06-14T08:00:00").getTime();
+  setInterval(()=>{
+    const now = new Date().getTime();
+    const diff = target - now;
+    document.getElementById("d").innerText = Math.floor(diff/(1000*60*60*24));
+    document.getElementById("h").innerText = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    document.getElementById("m").innerText = Math.floor((diff%(1000*60*60))/(1000*60));
+    document.getElementById("s").innerText = Math.floor((diff%(1000*60))/1000);
+  },1000);
+</script>
+</body>
+</html>
